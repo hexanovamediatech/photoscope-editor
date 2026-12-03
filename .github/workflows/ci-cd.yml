@@ -1,19 +1,92 @@
-name: prod
+name: PROD
 
 on:
   workflow_dispatch:
     inputs:
-      name:
-        description: "Deploy"
-        default: "Deploy"
+      reason:
+        description: "deploy"
         required: false
+        default: "deploy"
+
+env:
+  AWS_REGION: ap-south-1
+  ECR_REPOSITORY: photoscope
+  CONTAINER_NAME: photoscopeEditorContainer
+  HOST_PORT: 5000
 
 jobs:
-  deploy:
-    runs-on: self-hosted
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v3
+  build:
+    name: Build
+    runs-on: ubuntu-latest
 
-      - name: Start/Restart simple-http
-        run: pm2 restart simple-http
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ secrets.AWS_REGION || env.AWS_REGION }}
+
+      - name: Login to Amazon ECR
+        id: login-ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build and push image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./Dockerfile
+          push: true
+          tags: ${{ steps.login-ecr.outputs.registry }}/${{ env.ECR_REPOSITORY }}:editor-${{ github.sha }}
+
+  deploy:
+    name: Deploy
+    runs-on: self-hosted
+    needs: build
+    timeout-minutes: 30
+
+    steps:
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ secrets.AWS_REGION || env.AWS_REGION }}
+
+      - name: Login to Amazon ECR
+        id: login-ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Pull new image
+        run: docker pull "${{ steps.login-ecr.outputs.registry }}/${{ env.ECR_REPOSITORY }}:editor-${{ github.sha }}"
+
+      - name: Stop and remove previous container
+        run: |
+          docker stop "${{ env.CONTAINER_NAME }}" 2>/dev/null || true
+          docker rm   "${{ env.CONTAINER_NAME }}" 2>/dev/null || true
+
+      - name: Start new container
+        run: |
+          docker run \
+            --detach \
+            --restart unless-stopped \
+            --name "${{ env.CONTAINER_NAME }}" \
+            --publish ${{ env.HOST_PORT }}:80 \
+            --log-driver json-file \
+            --log-opt max-size=50m \
+            --log-opt max-file=5 \
+            "${{ steps.login-ecr.outputs.registry }}/${{ env.ECR_REPOSITORY }}:editor-${{ github.sha }}"
+
+      - name: Check container
+        run: |
+          sleep 5
+          docker ps --filter "name=${{ env.CONTAINER_NAME }}" --filter "status=running"
+          docker exec "${{ env.CONTAINER_NAME }}" wget -qO- "http://127.0.0.1:80/editor.html" >/dev/null
+          docker logs --tail 50 "${{ env.CONTAINER_NAME }}"
+
+      - name: Remove dangling images
+        if: always()
+        run: docker image prune -f
