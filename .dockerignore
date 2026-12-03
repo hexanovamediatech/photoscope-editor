@@ -1,0 +1,8 @@
+.git
+.github
+.gitignore
+.vscode
+.DS_Store
+DEPLOYMENT_READINESS.md
+Dockerfile
+.dockerignore
