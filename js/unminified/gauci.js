@@ -57,7 +57,7 @@
         saveTemplate: function () {},
         saveImage: function () {},
       },
-      options
+      options,
     );
     // Define Variables
     var c = "",
@@ -150,7 +150,7 @@
             .attr("value", webSafeFonts[i][1])
             .text(webSafeFonts[i][0])
             .attr("data-font", webSafeFonts[i][1])
-            .text(webSafeFonts[i][0])
+            .text(webSafeFonts[i][0]),
         );
     }
     // Populate Google Fonts
@@ -163,7 +163,7 @@
               .attr("value", fonts.items[i].family)
               .text(fonts.items[i].family)
               .attr("data-font", fonts.items[i].family)
-              .text(fonts.items[i].family)
+              .text(fonts.items[i].family),
           );
       }
     });
@@ -189,7 +189,7 @@
                 '">' +
                 '<span class="material-icons">' +
                 item.icons[ii].ligature +
-                "</div>"
+                "</div>",
             );
         }
       }
@@ -633,7 +633,7 @@
         matrix: [0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0],
         mainParameter: false,
         colorsOnly: true,
-      }
+      },
     );
     // selecting user defined color
     selector.find("#gauci-bg-color").on("change", function () {
@@ -710,7 +710,7 @@
         });
         var canvas2Width = parseInt(selector.find("#gauci-canvas-width").val());
         var canvas2Height = parseInt(
-          selector.find("#gauci-canvas-height").val()
+          selector.find("#gauci-canvas-height").val(),
         );
         if (canvas2Width == "") {
           canvas2Width = 800;
@@ -759,7 +759,7 @@
             },
             {
               crossOrigin: "anonymous",
-            }
+            },
           );
         });
         adjustZoom();
@@ -767,7 +767,7 @@
         setTimeout(function () {
           reset();
           addToHistory(
-            '<span class="material-icons">flag</span>' + gauciParams.started
+            '<span class="material-icons">flag</span>' + gauciParams.started,
           );
         }, 100);
         selector.find("#gauci-canvas-loader").hide();
@@ -806,11 +806,11 @@
           loadJSON(json);
           setTimeout(function () {
             addToHistory(
-              '<span class="material-icons">flag</span>' + gauciParams.started
+              '<span class="material-icons">flag</span>' + gauciParams.started,
             );
             setFileName(fileName, "");
           }, 100);
-        }
+        },
       )
         .fail(function (jqxhr, textStatus, error) {
           toastr.error("Request Failed: " + error, gauciParams.error);
@@ -1418,7 +1418,7 @@
               (url) =>
                 url.endsWith(".png") ||
                 url.endsWith(".jpg") ||
-                url.endsWith(".jpeg")
+                url.endsWith(".jpeg"),
             );
 
             if (previewUrl) {
@@ -1470,7 +1470,7 @@
                     (url) =>
                       url.endsWith(".png") ||
                       url.endsWith(".jpg") ||
-                      url.endsWith(".jpeg")
+                      url.endsWith(".jpeg"),
                   );
 
                   if (uploadedUrl) {
@@ -1602,12 +1602,12 @@
           templatesContainer.empty(); // Clear existing content
 
           const filteredAssets = assets.filter(
-            (asset) => asset.type === modelName
+            (asset) => asset.type === modelName,
           );
 
           if (filteredAssets.length === 0) {
             templatesContainer.html(
-              `<div class="notice notice-info">No templates found for model: ${modelName}.</div>`
+              `<div class="notice notice-info">No templates found for model: ${modelName}.</div>`,
             );
             return;
           }
@@ -1680,7 +1680,7 @@
             // Filter the templates: public or created by the user (even if private)
             const filteredTemplates = response.data.filter(
               (template) =>
-                template.isPublic || template.createdBy === userEmail
+                template.isPublic || template.createdBy === userEmail,
             );
 
             resolve(filteredTemplates);
@@ -1791,7 +1791,7 @@
         function () {
           var objects = canvas.getObjects();
           var textboxes = objects.filter(
-            (element) => element.objectType == "textbox"
+            (element) => element.objectType == "textbox",
           );
           loadTemplateFonts(textboxes);
           checkLayers();
@@ -1824,7 +1824,7 @@
         function () {},
         {
           crossOrigin: "anonymous",
-        }
+        },
       );
 
       setFileName(new Date().getTime(), "");
@@ -1926,7 +1926,7 @@
         selector.find("#gauci-canvas-loader").hide();
         setTimeout(function () {
           addToHistory(
-            '<span class="material-icons">flag</span>' + gauciParams.started
+            '<span class="material-icons">flag</span>' + gauciParams.started,
           );
         }, 100);
       };
@@ -1972,7 +1972,7 @@
 
           setTimeout(function () {
             addToHistory(
-              '<span class="material-icons">flag</span>' + gauciParams.started
+              '<span class="material-icons">flag</span>' + gauciParams.started,
             );
           }, 100);
         } catch (e) {
@@ -2186,7 +2186,7 @@
         if (format != "webp") {
           imgData = changeDpiDataUrl(
             imgData,
-            selector.find("#gauci-download-img-dpi").val()
+            selector.find("#gauci-download-img-dpi").val(),
           );
         }
         blob = dataURLtoBlob(imgData);
@@ -2354,7 +2354,7 @@
             });
           }
           selector.find("#modal-media-library").hide();
-        }
+        },
       );
     /* Search My Images */
     selector.find("#gauci-library-my-search").on("click", function () {
@@ -2548,7 +2548,7 @@
         if (format != "webp") {
           imgData = changeDpiDataUrl(
             imgData,
-            selector.find("#gauci-download-img-dpi").val()
+            selector.find("#gauci-download-img-dpi").val(),
           );
         }
       }
@@ -2585,10 +2585,10 @@
             function () {},
             {
               crossOrigin: "anonymous",
-            }
+            },
           );
           selector.find("#modal-svg-library").hide();
-        }
+        },
       );
     /* Search My SVGs */
     selector.find("#gauci-svg-library-my-search").on("click", function () {
@@ -2796,7 +2796,7 @@
           time +
           '</span></div><div><button type="button" class="gauci-btn primary"><span class="material-icons">restore</span>Restore</button><button type="button" class="gauci-btn danger"><span class="material-icons">clear</span>Delete</button><script type="text/json">' +
           JSON.stringify(json) +
-          "</script></div></li>"
+          "</script></div></li>",
       );
       var count = list.find("li").length;
       var limit = list.data("max");
@@ -2911,7 +2911,7 @@
 
       // Step 1: Filter original object by part
       var originalMatched = editedArrayFormat.find(
-        (obj) => obj.part === newObject.part
+        (obj) => obj.part === newObject.part,
       );
 
       if (originalMatched) {
@@ -3009,7 +3009,7 @@
 
         // Step 1: Filter original object by part
         var originalMatched = editedArrayFormat.find(
-          (obj) => obj.part === newObject.part
+          (obj) => obj.part === newObject.part,
         );
 
         if (originalMatched) {
@@ -3479,7 +3479,7 @@
     });
     canvas.on("erasing:end", function () {
       addToHistory(
-        '<span class="material-icons">brush</span>' + gauciParams.erased
+        '<span class="material-icons">brush</span>' + gauciParams.erased,
       );
     });
     /* Horizontal Align Center */
@@ -3634,7 +3634,7 @@
               cloned.set("objectType", element.objectType);
               canvas.add(cloned);
               canvas.setActiveObject(cloned);
-            })
+            }),
           );
         canvas.requestRenderAll();
         selector.find("#gauci-layers").sortable("refresh");
@@ -3742,7 +3742,7 @@
           .forEach((element) =>
             element.set({
               layerName: $(this).val(),
-            })
+            }),
           );
       });
     }
@@ -3864,7 +3864,7 @@
           // Remove only objects of the selected type, except index 0
           objects
             .filter(
-              (element, index) => element.objectType == type && index !== 0
+              (element, index) => element.objectType == type && index !== 0,
             )
             .forEach((element) => canvas.remove(element));
 
@@ -3901,7 +3901,7 @@
           },
           {
             crossOrigin: "anonymous",
-          }
+          },
         );
       });
     }
@@ -4071,18 +4071,18 @@
       selector.find("#gauci-crop-btns").removeClass("disabled");
       selector
         .find(
-          ".gauci-icon-panel-content ul.gauci-accordion > li, #gauci-icon-menu, #gauci-top-bar, #gauci-right-col"
+          ".gauci-icon-panel-content ul.gauci-accordion > li, #gauci-icon-menu, #gauci-top-bar, #gauci-right-col",
         )
         .css("pointer-events", "none");
       selector
         .find(
-          ".gauci-icon-panel-content ul.gauci-accordion > li.accordion-crop"
+          ".gauci-icon-panel-content ul.gauci-accordion > li.accordion-crop",
         )
         .css("pointer-events", "auto");
       objects
         .filter(
           (element) =>
-            element.objectType != "clipPath" && element.objectType != "BG"
+            element.objectType != "clipPath" && element.objectType != "BG",
         )
         .forEach((element) => element.set("selectable", false));
     }
@@ -4224,14 +4224,14 @@
             (element) =>
               element.objectType != "clipPath" &&
               element.objectType != "BG" &&
-              element.objectType != "drawing"
+              element.objectType != "drawing",
           )
           .forEach((element) => element.set("selectable", true));
         selector.find(".crop-custom").css("display", "none");
         selector.find("#gauci-crop-btns").addClass("disabled");
         selector
           .find(
-            ".gauci-icon-panel-content ul.gauci-accordion > li, #gauci-icon-menu, #gauci-top-bar, #gauci-right-col"
+            ".gauci-icon-panel-content ul.gauci-accordion > li, #gauci-icon-menu, #gauci-top-bar, #gauci-right-col",
           )
           .css("pointer-events", "auto");
       }
@@ -4298,7 +4298,7 @@
       clipPath.set("width", parseInt($(this).val()));
       clipPath.set(
         "height",
-        parseInt(selector.find("#gauci-crop-height").val())
+        parseInt(selector.find("#gauci-crop-height").val()),
       );
       canvas.requestRenderAll();
     });
@@ -4615,7 +4615,7 @@
     selector.find("#gauci-brightness").on("change", function () {
       if ($(this).is(":checked")) {
         canvas.backgroundImage.filters.push(
-          new fabric.Image.filters.Brightness()
+          new fabric.Image.filters.Brightness(),
         );
       } else {
         selector.find("#brightness").val(0);
@@ -4626,7 +4626,7 @@
           .find(".slider-label span")
           .html(0);
         canvas.backgroundImage.filters = canvas.backgroundImage.filters.filter(
-          (element) => element.type != "Brightness"
+          (element) => element.type != "Brightness",
         );
         canvas.backgroundImage.applyFilters();
       }
@@ -4649,7 +4649,7 @@
     selector.find("#gauci-contrast").on("change", function () {
       if ($(this).is(":checked")) {
         canvas.backgroundImage.filters.push(
-          new fabric.Image.filters.Contrast()
+          new fabric.Image.filters.Contrast(),
         );
       } else {
         selector.find("#contrast").val(0);
@@ -4660,7 +4660,7 @@
           .find(".slider-label span")
           .html(0);
         canvas.backgroundImage.filters = canvas.backgroundImage.filters.filter(
-          (element) => element.type != "Contrast"
+          (element) => element.type != "Contrast",
         );
         canvas.backgroundImage.applyFilters();
       }
@@ -4683,7 +4683,7 @@
     selector.find("#gauci-saturation").on("change", function () {
       if ($(this).is(":checked")) {
         canvas.backgroundImage.filters.push(
-          new fabric.Image.filters.Saturation()
+          new fabric.Image.filters.Saturation(),
         );
       } else {
         selector.find("#saturation").val(0);
@@ -4694,7 +4694,7 @@
           .find(".slider-label span")
           .html(0);
         canvas.backgroundImage.filters = canvas.backgroundImage.filters.filter(
-          (element) => element.type != "Saturation"
+          (element) => element.type != "Saturation",
         );
         canvas.backgroundImage.applyFilters();
       }
@@ -4717,7 +4717,7 @@
     selector.find("#gauci-hue").on("change", function () {
       if ($(this).is(":checked")) {
         canvas.backgroundImage.filters.push(
-          new fabric.Image.filters.HueRotation()
+          new fabric.Image.filters.HueRotation(),
         );
       } else {
         selector.find("#hue").val(0);
@@ -4728,7 +4728,7 @@
           .find(".slider-label span")
           .html(0);
         canvas.backgroundImage.filters = canvas.backgroundImage.filters.filter(
-          (element) => element.type != "HueRotation"
+          (element) => element.type != "HueRotation",
         );
         canvas.backgroundImage.applyFilters();
       }
@@ -4754,43 +4754,43 @@
         if ($(this).is(":checked")) {
           if ($(this).attr("id") == "grayscale") {
             canvas.backgroundImage.filters.push(
-              new fabric.Image.filters.Grayscale()
+              new fabric.Image.filters.Grayscale(),
             );
           } else if ($(this).attr("id") == "sepia") {
             canvas.backgroundImage.filters.push(
-              new fabric.Image.filters.Sepia()
+              new fabric.Image.filters.Sepia(),
             );
           } else if ($(this).attr("id") == "blackwhite") {
             canvas.backgroundImage.filters.push(
-              new fabric.Image.filters.BlackWhite()
+              new fabric.Image.filters.BlackWhite(),
             );
           } else if ($(this).attr("id") == "brownie") {
             canvas.backgroundImage.filters.push(
-              new fabric.Image.filters.Brownie()
+              new fabric.Image.filters.Brownie(),
             );
           } else if ($(this).attr("id") == "vintage") {
             canvas.backgroundImage.filters.push(
-              new fabric.Image.filters.Vintage()
+              new fabric.Image.filters.Vintage(),
             );
           } else if ($(this).attr("id") == "kodachrome") {
             canvas.backgroundImage.filters.push(
-              new fabric.Image.filters.Kodachrome()
+              new fabric.Image.filters.Kodachrome(),
             );
           } else if ($(this).attr("id") == "technicolor") {
             canvas.backgroundImage.filters.push(
-              new fabric.Image.filters.Technicolor()
+              new fabric.Image.filters.Technicolor(),
             );
           } else if ($(this).attr("id") == "polaroid") {
             canvas.backgroundImage.filters.push(
-              new fabric.Image.filters.Polaroid()
+              new fabric.Image.filters.Polaroid(),
             );
           } else if ($(this).attr("id") == "shift") {
             canvas.backgroundImage.filters.push(
-              new fabric.Image.filters.Shift()
+              new fabric.Image.filters.Shift(),
             );
           } else if ($(this).attr("id") == "invert") {
             canvas.backgroundImage.filters.push(
-              new fabric.Image.filters.Invert()
+              new fabric.Image.filters.Invert(),
             );
           } else if ($(this).attr("id") == "sharpen") {
             selector.find("#emboss").prop("checked", false);
@@ -4798,12 +4798,12 @@
             selector.find("#sobelY").prop("checked", false);
             canvas.backgroundImage.filters =
               canvas.backgroundImage.filters.filter(
-                (element) => element.type != "Convolute"
+                (element) => element.type != "Convolute",
               );
             canvas.backgroundImage.filters.push(
               new fabric.Image.filters.Convolute({
                 matrix: [0, -1, 0, -1, 5, -1, 0, -1, 0],
-              })
+              }),
             );
           } else if ($(this).attr("id") == "emboss") {
             selector.find("#sharpen").prop("checked", false);
@@ -4811,12 +4811,12 @@
             selector.find("#sobelY").prop("checked", false);
             canvas.backgroundImage.filters =
               canvas.backgroundImage.filters.filter(
-                (element) => element.type != "Convolute"
+                (element) => element.type != "Convolute",
               );
             canvas.backgroundImage.filters.push(
               new fabric.Image.filters.Convolute({
                 matrix: [1, 1, 1, 1, 0.7, -1, -1, -1, -1],
-              })
+              }),
             );
           } else if ($(this).attr("id") == "sobelX") {
             selector.find("#emboss").prop("checked", false);
@@ -4824,12 +4824,12 @@
             selector.find("#sobelY").prop("checked", false);
             canvas.backgroundImage.filters =
               canvas.backgroundImage.filters.filter(
-                (element) => element.type != "Convolute"
+                (element) => element.type != "Convolute",
               );
             canvas.backgroundImage.filters.push(
               new fabric.Image.filters.Convolute({
                 matrix: [-1, 0, 1, -2, 0, 2, -1, 0, 1],
-              })
+              }),
             );
           } else if ($(this).attr("id") == "sobelY") {
             selector.find("#emboss").prop("checked", false);
@@ -4837,64 +4837,64 @@
             selector.find("#sobelX").prop("checked", false);
             canvas.backgroundImage.filters =
               canvas.backgroundImage.filters.filter(
-                (element) => element.type != "Convolute"
+                (element) => element.type != "Convolute",
               );
             canvas.backgroundImage.filters.push(
               new fabric.Image.filters.Convolute({
                 matrix: [-1, -2, -1, 0, 0, 0, 1, 2, 1],
-              })
+              }),
             );
           }
         } else {
           if ($(this).attr("id") == "grayscale") {
             canvas.backgroundImage.filters =
               canvas.backgroundImage.filters.filter(
-                (element) => element.type != "Grayscale"
+                (element) => element.type != "Grayscale",
               );
           } else if ($(this).attr("id") == "sepia") {
             canvas.backgroundImage.filters =
               canvas.backgroundImage.filters.filter(
-                (element) => element.type != "Sepia"
+                (element) => element.type != "Sepia",
               );
           } else if ($(this).attr("id") == "blackwhite") {
             canvas.backgroundImage.filters =
               canvas.backgroundImage.filters.filter(
-                (element) => element.type != "BlackWhite"
+                (element) => element.type != "BlackWhite",
               );
           } else if ($(this).attr("id") == "brownie") {
             canvas.backgroundImage.filters =
               canvas.backgroundImage.filters.filter(
-                (element) => element.type != "Brownie"
+                (element) => element.type != "Brownie",
               );
           } else if ($(this).attr("id") == "vintage") {
             canvas.backgroundImage.filters =
               canvas.backgroundImage.filters.filter(
-                (element) => element.type != "Vintage"
+                (element) => element.type != "Vintage",
               );
           } else if ($(this).attr("id") == "kodachrome") {
             canvas.backgroundImage.filters =
               canvas.backgroundImage.filters.filter(
-                (element) => element.type != "Kodachrome"
+                (element) => element.type != "Kodachrome",
               );
           } else if ($(this).attr("id") == "technicolor") {
             canvas.backgroundImage.filters =
               canvas.backgroundImage.filters.filter(
-                (element) => element.type != "Technicolor"
+                (element) => element.type != "Technicolor",
               );
           } else if ($(this).attr("id") == "polaroid") {
             canvas.backgroundImage.filters =
               canvas.backgroundImage.filters.filter(
-                (element) => element.type != "Polaroid"
+                (element) => element.type != "Polaroid",
               );
           } else if ($(this).attr("id") == "shift") {
             canvas.backgroundImage.filters =
               canvas.backgroundImage.filters.filter(
-                (element) => element.type != "Shift"
+                (element) => element.type != "Shift",
               );
           } else if ($(this).attr("id") == "invert") {
             canvas.backgroundImage.filters =
               canvas.backgroundImage.filters.filter(
-                (element) => element.type != "Invert"
+                (element) => element.type != "Invert",
               );
           } else if ($(this).attr("id") == "sharpen") {
             selector.find("#emboss").prop("checked", false);
@@ -4902,7 +4902,7 @@
             selector.find("#sobelY").prop("checked", false);
             canvas.backgroundImage.filters =
               canvas.backgroundImage.filters.filter(
-                (element) => element.type != "Convolute"
+                (element) => element.type != "Convolute",
               );
           } else if ($(this).attr("id") == "emboss") {
             selector.find("#sharpen").prop("checked", false);
@@ -4910,7 +4910,7 @@
             selector.find("#sobelY").prop("checked", false);
             canvas.backgroundImage.filters =
               canvas.backgroundImage.filters.filter(
-                (element) => element.type != "Convolute"
+                (element) => element.type != "Convolute",
               );
           } else if ($(this).attr("id") == "sobelX") {
             selector.find("#emboss").prop("checked", false);
@@ -4918,7 +4918,7 @@
             selector.find("#sobelY").prop("checked", false);
             canvas.backgroundImage.filters =
               canvas.backgroundImage.filters.filter(
-                (element) => element.type != "Convolute"
+                (element) => element.type != "Convolute",
               );
           } else if ($(this).attr("id") == "sobelY") {
             selector.find("#emboss").prop("checked", false);
@@ -4926,7 +4926,7 @@
             selector.find("#sobelX").prop("checked", false);
             canvas.backgroundImage.filters =
               canvas.backgroundImage.filters.filter(
-                (element) => element.type != "Convolute"
+                (element) => element.type != "Convolute",
               );
           }
         }
@@ -5123,7 +5123,7 @@
           .find(".slider-label span")
           .html(1);
         canvas.backgroundImage.filters = canvas.backgroundImage.filters.filter(
-          (element) => element.type != "Gamma"
+          (element) => element.type != "Gamma",
         );
         canvas.backgroundImage.applyFilters();
       }
@@ -5159,7 +5159,7 @@
           .find(".slider-label span")
           .html(0);
         canvas.backgroundImage.filters = canvas.backgroundImage.filters.filter(
-          (element) => element.type != "Blur"
+          (element) => element.type != "Blur",
         );
         canvas.backgroundImage.applyFilters();
       }
@@ -5189,7 +5189,7 @@
           .find(".slider-label span")
           .html(0);
         canvas.backgroundImage.filters = canvas.backgroundImage.filters.filter(
-          (element) => element.type != "Noise"
+          (element) => element.type != "Noise",
         );
         canvas.backgroundImage.applyFilters();
       }
@@ -5212,7 +5212,7 @@
     selector.find("#gauci-pixelate").on("change", function () {
       if ($(this).is(":checked")) {
         canvas.backgroundImage.filters.push(
-          new fabric.Image.filters.Pixelate()
+          new fabric.Image.filters.Pixelate(),
         );
       } else {
         selector.find("#pixelate").val(1);
@@ -5223,7 +5223,7 @@
           .find(".slider-label span")
           .html(1);
         canvas.backgroundImage.filters = canvas.backgroundImage.filters.filter(
-          (element) => element.type != "Pixelate"
+          (element) => element.type != "Pixelate",
         );
         canvas.backgroundImage.applyFilters();
       }
@@ -5247,14 +5247,14 @@
         var color = selector.find("#blend-color-color").val();
         var alpha = parseFloat(selector.find("#blend-color-alpha").val());
         canvas.backgroundImage.filters.push(
-          new fabric.Image.filters.BlendColor()
+          new fabric.Image.filters.BlendColor(),
         );
         canvas.backgroundImage.filters
           .filter((element) => element.type == "BlendColor")
           .forEach(
             (element) => (element.mode = mode),
             (element) => (element.color = color),
-            (element) => (element.alpha = parseFloat(alpha))
+            (element) => (element.alpha = parseFloat(alpha)),
           );
       } else {
         selector.find("#blend-color-mode").val("add");
@@ -5267,7 +5267,7 @@
           .find(".slider-label span")
           .html(0.5);
         canvas.backgroundImage.filters = canvas.backgroundImage.filters.filter(
-          (element) => element.type != "BlendColor"
+          (element) => element.type != "BlendColor",
         );
       }
       canvas.backgroundImage.applyFilters();
@@ -5319,7 +5319,7 @@
         selector.find("#duotone-light-color").spectrum("set", "green");
         selector.find("#duotone-dark-color").spectrum("set", "blue");
         canvas.backgroundImage.filters = canvas.backgroundImage.filters.filter(
-          (element) => element.type != "Composed"
+          (element) => element.type != "Composed",
         );
       }
       canvas.backgroundImage.applyFilters();
@@ -5328,7 +5328,7 @@
     /* Duotone Light Color */
     selector.find("#duotone-light-color").on("change", function () {
       canvas.backgroundImage.filters = canvas.backgroundImage.filters.filter(
-        (element) => element.type != "Composed"
+        (element) => element.type != "Composed",
       );
       canvas.backgroundImage.filters.push(duotoneFilter);
       duotoneFilter.subFilters[1].color = $(this).val();
@@ -5338,7 +5338,7 @@
     /* Duotone Dark Color */
     selector.find("#duotone-dark-color").on("change", function () {
       canvas.backgroundImage.filters = canvas.backgroundImage.filters.filter(
-        (element) => element.type != "Composed"
+        (element) => element.type != "Composed",
       );
       canvas.backgroundImage.filters.push(duotoneFilter);
       duotoneFilter.subFilters[2].color = $(this).val();
@@ -5360,7 +5360,7 @@
     /* Swap Colors Remove */
     selector.find("#gauci-swap-remove").on("click", function () {
       canvas.backgroundImage.filters = canvas.backgroundImage.filters.filter(
-        (element) => element.type != "SwapColor"
+        (element) => element.type != "SwapColor",
       );
       canvas.backgroundImage.applyFilters();
       canvas.requestRenderAll();
@@ -5414,7 +5414,7 @@
       var i = 0;
       obj.set(
         "gradientFill",
-        selector.find("#gauci-" + value + "-gradient").val()
+        selector.find("#gauci-" + value + "-gradient").val(),
       );
       var colorStops = "";
       if (
@@ -5489,7 +5489,7 @@
               y2: 1,
             },
             colorStops: colorStops,
-          })
+          }),
         );
         if (obj.objectType == "element") {
           if (obj._objects) {
@@ -5529,7 +5529,7 @@
               y2: 0,
             },
             colorStops: colorStops,
-          })
+          }),
         );
         if (obj.objectType == "element") {
           if (obj._objects) {
@@ -5562,7 +5562,7 @@
               if (obj._objects[i].fill != "") {
                 obj._objects[i].set(
                   "fill",
-                  selector.find("#gauci-" + value + "-color").val()
+                  selector.find("#gauci-" + value + "-color").val(),
                 );
               }
             }
@@ -5934,7 +5934,7 @@
               .find("#select2-gauci-font-family-results")
               .trigger("scroll");
           }, 500);
-        }
+        },
       );
     });
     /* Text Format Buttons */
@@ -6101,7 +6101,7 @@
             $(originalOption).data("icon") +
             "</span>" +
             icon.text +
-            "</div>"
+            "</div>",
         );
       } else if ($(originalOption).data("font")) {
         return $(
@@ -6109,7 +6109,7 @@
             $(originalOption).data("font") +
             '">' +
             icon.text +
-            "</div>"
+            "</div>",
         );
       } else {
         return $('<div class="select2-item">' + icon.text + "</div>");
@@ -6189,7 +6189,7 @@
             });
             var scaleFactor = Math.min(
               (canvas.getWidth() / image.width) * 2,
-              (canvas.getHeight() / image.height) * 2
+              (canvas.getHeight() / image.height) * 2,
             );
 
             image.scaleToWidth(image.width * scaleFactor);
@@ -6328,7 +6328,7 @@
 
         if (canvas) {
           const targetObject = allObjects.find(
-            (obj) => obj.type === "image" && obj.src.startsWith("http")
+            (obj) => obj.type === "image" && obj.src.startsWith("http"),
           );
 
           if (targetObject) {
@@ -6376,7 +6376,7 @@
         const urlParams = new URLSearchParams(window.location.search);
         const productId = urlParams.get("id");
         const response = await fetch(
-          `${baseUrl}/api/v1/product/get/${productId}`
+          `${baseUrl}/api/v1/product/get/${productId}`,
         );
         const data = await response.json();
 
@@ -6612,7 +6612,7 @@
 
           if (canvas) {
             const targetObject = allObjects.find(
-              (obj) => obj.type === "image" && obj.src.startsWith("http")
+              (obj) => obj.type === "image" && obj.src.startsWith("http"),
             );
 
             if (targetObject) {
@@ -6624,7 +6624,7 @@
             }
 
             const targetMaskObject = allObjects.find(
-              (obj) => obj.type === "image" && obj.clipPath
+              (obj) => obj.type === "image" && obj.clipPath,
             );
 
             canvas.renderAll();
@@ -7356,11 +7356,11 @@
 
       // Save relative transform
       const invMatrix = fabric.util.invertTransform(
-        activeObject.calcTransformMatrix()
+        activeObject.calcTransformMatrix(),
       );
       const clipPathMatrix = fabric.util.multiplyTransformMatrices(
         invMatrix,
-        clipPath.calcTransformMatrix()
+        clipPath.calcTransformMatrix(),
       );
 
       const options = fabric.util.qrDecompose(clipPathMatrix);
@@ -7404,7 +7404,7 @@
 
       const finalMatrix = fabric.util.multiplyTransformMatrices(
         objectMatrix,
-        relMatrix
+        relMatrix,
       );
 
       const options = fabric.util.qrDecompose(finalMatrix);
@@ -7437,13 +7437,13 @@
 
         // Attach the event handlers to start syncing the clipPath with the image
         storedActiveObject.on("moving", () =>
-          syncClipPathWithImage(storedClipPath, storedActiveObject)
+          syncClipPathWithImage(storedClipPath, storedActiveObject),
         );
         storedActiveObject.on("rotating", () =>
-          syncClipPathWithImage(storedClipPath, storedActiveObject)
+          syncClipPathWithImage(storedClipPath, storedActiveObject),
         );
         storedActiveObject.on("scaling", () =>
-          syncClipPathWithImage(storedClipPath, storedActiveObject)
+          syncClipPathWithImage(storedClipPath, storedActiveObject),
         );
         // storedActiveObject.on("scaling", () =>
         //   syncClipPathZoomWithImage(storedClipPath, storedActiveObject)
@@ -7451,7 +7451,7 @@
         storeClipPathState(storedActiveObject); // Once on load or clipPath attach
 
         storedActiveObject.on("scaling", () =>
-          syncClipPathZoomWithImage(storedActiveObject)
+          syncClipPathZoomWithImage(storedActiveObject),
         );
         // Optionally, hide the "done" button after syncing starts
         document.getElementById("done-masking-img").style.display = "none";
@@ -7465,7 +7465,7 @@
         // editButtonActive = false;
       } else {
         alert(
-          "No active object found for syncing. Please add a clip mask first."
+          "No active object found for syncing. Please add a clip mask first.",
         );
       }
     }
@@ -7687,7 +7687,7 @@
             function (error) {
               console.error("Error loading image:", error);
               alert("Failed to load the image. Please try again.");
-            }
+            },
           );
         };
 
@@ -7873,7 +7873,7 @@
     logSelectedObject(canvas);
 
     var maskButton = selector.find(
-      "#gauci-maskbutton, #gauci-maskbutton-outsied"
+      "#gauci-maskbutton, #gauci-maskbutton-outsied",
     );
     maskButton.css("display", "none");
 
@@ -7911,7 +7911,7 @@
         .getActiveObject()
         .set(
           "clipPath",
-          roundedCorners(canvas.getActiveObject(), parseInt($(this).val()))
+          roundedCorners(canvas.getActiveObject(), parseInt($(this).val())),
         );
       canvas.getActiveObject().set("roundedCorders", parseInt($(this).val()));
       canvas.requestRenderAll();
@@ -8606,7 +8606,7 @@
           function () {},
           {
             crossOrigin: "anonymous",
-          }
+          },
         );
         canvas.fire("gauci:history", {
           type: "frame",
@@ -8813,7 +8813,7 @@
           function () {},
           {
             crossOrigin: "anonymous",
-          }
+          },
         );
         canvas.fire("gauci:history", {
           type: "element",
@@ -8968,7 +8968,7 @@
           function () {},
           {
             crossOrigin: "anonymous",
-          }
+          },
         );
       };
       reader.readAsDataURL(this.files[0]);
@@ -9279,27 +9279,27 @@
         selector.find("#gauci-draw-settings").hide();
         selector
           .find(
-            "#gauci-top-bar, #gauci-right-col, #gauci-icon-menu, #gauci-toggle-left, #gauci-toggle-right"
+            "#gauci-top-bar, #gauci-right-col, #gauci-icon-menu, #gauci-toggle-left, #gauci-toggle-right",
           )
           .css("pointer-events", "auto");
         $(this).removeClass("active");
         canvas.isDrawingMode = false;
         $(this).html(
-          '<span class="material-icons">edit</span>' + gauciParams.startDrawing
+          '<span class="material-icons">edit</span>' + gauciParams.startDrawing,
         );
       } else {
         selector.find("#gauci-draw-undo").prop("disabled", false);
         selector.find("#gauci-draw-settings").show();
         selector
           .find(
-            "#gauci-top-bar, #gauci-right-col, #gauci-icon-menu, #gauci-toggle-left, #gauci-toggle-right"
+            "#gauci-top-bar, #gauci-right-col, #gauci-icon-menu, #gauci-toggle-left, #gauci-toggle-right",
           )
           .css("pointer-events", "none");
         $(this).addClass("active");
         selector.find("#gauci-brush-select").trigger("change");
         canvas.isDrawingMode = true;
         $(this).html(
-          '<span class="material-icons">close</span>' + gauciParams.stopDrawing
+          '<span class="material-icons">close</span>' + gauciParams.stopDrawing,
         );
       }
     });
@@ -9327,7 +9327,7 @@
         canvas.freeDrawingBrush = hlineBrush;
         hlineBrush.getPatternSrc = function () {
           var patternWidth = parseInt(
-            selector.find("#brush-pattern-width").val()
+            selector.find("#brush-pattern-width").val(),
           );
           var patternWidth2 = patternWidth / 2;
           var patternCanvas = fabric.document.createElement("canvas");
@@ -9347,7 +9347,7 @@
         canvas.freeDrawingBrush = vlineBrush;
         vlineBrush.getPatternSrc = function () {
           var patternWidth = parseInt(
-            selector.find("#brush-pattern-width").val()
+            selector.find("#brush-pattern-width").val(),
           );
           var patternWidth2 = patternWidth / 2;
           var patternCanvas = fabric.document.createElement("canvas");
@@ -9367,10 +9367,10 @@
         canvas.freeDrawingBrush = squareBrush;
         squareBrush.getPatternSrc = function () {
           var squareWidth = parseInt(
-              selector.find("#brush-pattern-width").val()
+              selector.find("#brush-pattern-width").val(),
             ),
             squareDistance = parseInt(
-              selector.find("#brush-pattern-distance").val()
+              selector.find("#brush-pattern-distance").val(),
             );
           var patternCanvas = fabric.document.createElement("canvas");
           patternCanvas.width = patternCanvas.height =
@@ -9476,7 +9476,7 @@
       } else {
         var objects = canvas.getObjects();
         var drawings = objects.filter(
-          (element) => element.objectType == "drawing"
+          (element) => element.objectType == "drawing",
         );
         var lastElement = drawings.slice(-1)[0];
         canvas.remove(lastElement);
@@ -9650,7 +9650,7 @@
             } catch (error) {
               console.error(
                 `Error generating image for Tab ID ${tabId}:`,
-                error
+                error,
               );
               reject(error);
             }
@@ -9707,7 +9707,7 @@
         $buttonContainer.removeClass("toggle-2d-3d-cont");
       } else {
         console.error(
-          "Main container or button container not found in the DOM."
+          "Main container or button container not found in the DOM.",
         );
       }
 
@@ -10089,7 +10089,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 Authorization: `Bearer ${token}`,
               },
               credentials: "include", // Send cookies
-            }
+            },
           );
 
           if (profileResponse.ok) {
@@ -10311,7 +10311,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (!usernamePattern.test(username)) {
       toastr.warning(
-        "Username must be alphanumeric and between 4-20 characters."
+        "Username must be alphanumeric and between 4-20 characters.",
       );
       return;
     }
